@@ -4,8 +4,8 @@
   "terminals": [
     {
       "name": "preview",
-      "command": "export PATH=\"$HOME/.bun/bin:$PATH\"\nbun run preview",
-      "description": "Live-reload test preview of unpublished files on port 5173. Nothing is pushed to GitHub until you ask."
+      "command": "export PATH=\"$HOME/.bun/bin:$PATH\"\nbun run dev:live",
+      "description": "Live-reload test preview of unpublished files on port 5173, using the live Render API. Nothing is pushed to GitHub until you ask. Use bun run preview for a fully local API."
     }
   ],
   "ports": [

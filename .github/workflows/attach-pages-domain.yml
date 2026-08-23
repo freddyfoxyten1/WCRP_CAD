@@ -1,0 +1,51 @@
+name: Attach Pages domain
+
+on:
+  push:
+    branches:
+      - master
+      - cursor/fix-pages-domain-6f22
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  contents: read
+
+concurrency:
+  group: attach-pages-domain
+  cancel-in-progress: false
+
+jobs:
+  attach-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Attach northpointrp.xyz to GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "Current Pages settings:"
+          gh api "repos/$GH_REPO/pages" || true
+
+          payload='{"cname":"northpointrp.xyz","source":{"branch":"master","path":"/"}}'
+          echo "Updating Pages custom domain..."
+          if printf '%s' "$payload" | gh api --method PUT "repos/$GH_REPO/pages" --input -; then
+            echo "PUT succeeded"
+          else
+            echo "PUT failed, trying POST then PUT..."
+            printf '%s' "$payload" | gh api --method POST "repos/$GH_REPO/pages" --input - || true
+            printf '%s' "$payload" | gh api --method PUT "repos/$GH_REPO/pages" --input -
+          fi
+
+          echo "Pages settings after update:"
+          gh api "repos/$GH_REPO/pages"
+
+          gh api --method POST "repos/$GH_REPO/pages/builds" || true
+
+          cname="$(gh api "repos/$GH_REPO/pages" --jq .cname)"
+          if [ "$cname" != "northpointrp.xyz" ]; then
+            echo "Custom domain was not attached (cname=$cname)"
+            exit 1
+          fi
+          echo "Custom domain attached: $cname"

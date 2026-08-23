@@ -2,6 +2,8 @@
 
 GitHub Pages serves the frontend only — it **does not read `.env`**. Discord member/online counts and sign-in need hosted backends with your secrets.
 
+If the homepage is **404 / Site not found**, follow [`GITHUB-PAGES-SETUP.md`](GITHUB-PAGES-SETUP.md) (switch Pages to GitHub Actions and attach `northpointrp.xyz`).
+
 ## Quick fix: Discord counts on the homepage (Supabase)
 
 1. Open [Supabase → Edge Functions](https://supabase.com/dashboard/project/vmkfcsbbzuzznwauzsxe/functions) for project **vmkfcsbbzuzznwauzsxe**.
@@ -37,7 +39,7 @@ GitHub Pages is built with `VITE_STATS_URL` pointing at that URL, so the homepag
 
 ### Option B — Blueprint (first time, no API key)
 
-1. Open [Render → New Blueprint](https://dashboard.render.com/select-repo?type=blueprint) and connect **freddyfoxyten1/NRP_CAD** (branch `cursor/vps-deploy-ia-roster-fixes`).
+1. Open [Render → New Blueprint](https://dashboard.render.com/select-repo?type=blueprint) and connect **freddyfoxyten1/NRP_CAD_test** (branch `cursor/vps-deploy-ia-roster-fixes`).
 2. Render creates **nrp-cad-api** from `render.yaml`.
 3. Set these **secret** environment variables (copy from your local `.env`):
 

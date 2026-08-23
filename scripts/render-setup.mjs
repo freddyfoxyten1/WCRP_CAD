@@ -15,7 +15,7 @@ import "./load-env.mjs";
 
 const API = "https://api.render.com/v1";
 const SERVICE_NAME = "nrp-cad-api";
-const REPO = "https://github.com/freddyfoxyten1/NRP_CAD";
+const REPO = "https://github.com/freddyfoxyten1/NRP_CAD_test";
 const BRANCH = (process.env.RENDER_BRANCH ?? "cursor/vps-deploy-ia-roster-fixes").trim();
 const HEALTH_URL =
   (process.env.RENDER_SERVICE_URL ?? "https://nrp-cad-api.onrender.com").replace(/\/$/, "") +

@@ -1,0 +1,21 @@
+{
+  "name": "NRP CAD",
+  "install": "if ! command -v bun >/dev/null 2>&1; then curl -fsSL https://bun.sh/install | bash; fi\nexport PATH=\"$HOME/.bun/bin:$PATH\"\nbun install",
+  "terminals": [
+    {
+      "name": "preview",
+      "command": "export PATH=\"$HOME/.bun/bin:$PATH\"\nbun run preview",
+      "description": "Live-reload test preview of unpublished files on port 5173. Nothing is pushed to GitHub until you ask."
+    }
+  ],
+  "ports": [
+    {
+      "name": "preview",
+      "port": 5173
+    },
+    {
+      "name": "api",
+      "port": 8080
+    }
+  ]
+}

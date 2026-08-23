@@ -1,19 +1,25 @@
 # Turn GitHub Pages back on (one-time)
 
-If https://northpointrp.xyz shows **404**, GitHub Pages is disabled on the repo. Turn it on once:
+If https://northpointrp.xyz shows **404** or **Site not found**, GitHub Pages is using the source branch instead of the built website, or the custom domain is not attached after a repo rename.
 
-1. Open **https://github.com/freddyfoxyten1/NRP_CAD/settings/pages**
+The live repo is **https://github.com/freddyfoxyten1/NRP_CAD_test**.
+
+1. Open **https://github.com/freddyfoxyten1/NRP_CAD_test/settings/pages**
 2. Under **Build and deployment**:
    - **Source:** GitHub Actions
-3. Save (no branch picker when using Actions)
+3. Under **Custom domain**:
+   - Enter `northpointrp.xyz`
+   - Save
+   - Wait for DNS check (your domain already points at GitHub Pages)
+   - Enable **Enforce HTTPS**
 4. Open **Actions** → **Deploy GitHub Pages** → **Run workflow** → branch `cursor/vps-deploy-ia-roster-fixes` → Run
 
 After ~1 minute the site should load at:
 
 - https://northpointrp.xyz
-- https://freddyfoxyten1.github.io/NRP_CAD/
+- https://freddyfoxyten1.github.io/NRP_CAD_test/
 
-DNS for `northpointrp.xyz` must point at GitHub Pages (CNAME file is included in each deploy).
+A `CNAME` file is included at the repo root and in each Pages deploy.
 
 ## Verify
 

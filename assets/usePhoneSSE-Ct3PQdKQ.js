@@ -1,0 +1,1 @@
+import{a as c}from"./react-vendor-BBKpu8Jc.js";function u(e,t){const r=c.useRef(t);c.useEffect(()=>{r.current=t},[t]),c.useEffect(()=>{if(!e)return;const s=new EventSource(`/api/phone/events?username=${encodeURIComponent(e)}`);return s.onmessage=o=>{try{const n=JSON.parse(o.data);r.current(n)}catch{}},()=>s.close()},[e])}export{u};

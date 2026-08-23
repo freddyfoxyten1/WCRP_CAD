@@ -1,0 +1,1 @@
+import{i as t}from"./index-P9nkpGCY.js";const a=new Set(["","unranked","community member"]);function n(r){const e=(r??"").trim().toLowerCase();return e.length>0&&!a.has(e)}function u(r){return r?t(r)||r.can_access_doc_dps_cad?!0:n(r.dps_rank):!1}function d(r,e){return r?t(r)||r.can_access_doc_dps_cad?!0:n(e??r.doc_rank):!1}export{d as a,u as c};
